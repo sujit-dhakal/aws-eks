@@ -1,0 +1,39 @@
+accessConfig:
+  authenticationMode: API_AND_CONFIG_MAP
+addonsConfig: {}
+apiVersion: eksctl.io/v1alpha5
+availabilityZones:
+  - ap-south-1a
+  - ap-south-1c
+  - ap-south-1b
+cloudWatch:
+  clusterLogging: {}
+fargateProfiles:
+  - name: fp-default
+    selectors:
+      - namespace: default
+      - namespace: kube-system
+    status: ""
+iam:
+  vpcResourceControllerPolicy: true
+  withOIDC: false
+kind: ClusterConfig
+kubernetesNetworkConfig:
+  ipFamily: IPv4
+metadata:
+  name: basic-cluster
+  region: ap-south-1
+  version: "1.34"
+privateCluster:
+  enabled: false
+  skipEndpointCreation: false
+upgradePolicy: {}
+vpc:
+  autoAllocateIPv6: false
+  cidr: 192.168.0.0/16
+  clusterEndpoints:
+    privateAccess: false
+    publicAccess: true
+  manageSharedNodeSecurityGroupRules: true
+  nat:
+    gateway: Single
